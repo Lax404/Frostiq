@@ -1,0 +1,25 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+firmware/**/device_config.h
+
+# Local inventory and camera uploads
+data/fridge.json
+data/latest-shelf.jpg
+
+# Node.js
+node_modules/
+npm-debug.log*
+coverage/
+
+# Arduino / PlatformIO build output
+.pio/
+build/
+firmware/**/build/
+firmware/**/*.bin
+firmware/**/*.elf
+
+# Operating system files
+.DS_Store
+Thumbs.db

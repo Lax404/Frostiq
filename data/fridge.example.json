@@ -1,0 +1,99 @@
+{
+  "iot": {
+    "deviceId": "esp32-fridge-01",
+    "temperature": null,
+    "humidity": null,
+    "doorOpen": null,
+    "energyKwh": null,
+    "energyLastSeen": null,
+    "lastSeen": null,
+    "lastCameraAt": null
+  },
+  "impact": {
+    "foodSavedKg": 6.2,
+    "co2Kg": 14.8,
+    "valueSaved": 1240
+  },
+  "items": [
+    {
+      "id": "tomatoes",
+      "name": "Cherry tomatoes",
+      "quantity": "250 g",
+      "category": "Produce",
+      "location": "Upper shelf",
+      "expiryDate": "2026-12-08",
+      "value": 90,
+      "createdAt": "2026-12-04T10:00:00.000Z"
+    },
+    {
+      "id": "yogurt",
+      "name": "Greek yogurt",
+      "quantity": "2 cups",
+      "category": "Dairy",
+      "location": "Middle shelf",
+      "expiryDate": "2026-12-09",
+      "value": 150,
+      "createdAt": "2026-12-04T10:00:00.000Z"
+    },
+    {
+      "id": "spinach",
+      "name": "Baby spinach",
+      "quantity": "120 g",
+      "category": "Produce",
+      "location": "Crisper drawer",
+      "expiryDate": "2026-12-10",
+      "value": 65,
+      "createdAt": "2026-12-04T10:00:00.000Z"
+    },
+    {
+      "id": "oatmilk",
+      "name": "Oat milk",
+      "quantity": "600 ml",
+      "category": "Beverage",
+      "location": "Door shelf",
+      "expiryDate": "2026-12-11",
+      "value": 120,
+      "createdAt": "2026-12-04T10:00:00.000Z"
+    },
+    {
+      "id": "eggs",
+      "name": "Free-range eggs",
+      "quantity": "6 eggs",
+      "category": "Dairy",
+      "location": "Door shelf",
+      "expiryDate": "2026-12-18",
+      "value": 110,
+      "createdAt": "2026-12-04T10:00:00.000Z"
+    },
+    {
+      "id": "pesto",
+      "name": "Basil pesto",
+      "quantity": "1 jar",
+      "category": "Pantry",
+      "location": "Middle shelf",
+      "expiryDate": "2026-12-20",
+      "value": 170,
+      "createdAt": "2026-12-04T10:00:00.000Z"
+    }
+  ],
+  "shopping": [
+    {
+      "id": "oliveoil",
+      "name": "Extra virgin olive oil",
+      "category": "Pantry",
+      "checked": false
+    },
+    {
+      "id": "bananas",
+      "name": "Bananas",
+      "category": "Produce",
+      "checked": false
+    },
+    {
+      "id": "lemons",
+      "name": "Lemons",
+      "category": "Produce",
+      "checked": true
+    }
+  ]
+}
