@@ -9,6 +9,8 @@
 
 Frostiq combines a browser-based food inventory with ESP32 sensor and camera nodes. The web app runs locally with Node.js; device readings are sent to the local server over your home network. No cloud account is required.
 
+**Demo:** [View the Frostiq sample-data showcase](https://lax404.github.io/frostiq-smart-fridge-assistant/) — a static walkthrough; it does not display live device readings.
+
 ## Screenshots
 
 These captures use the project's sample inventory. The ESP32 monitor shows its real waiting state because no hardware was connected during capture.
@@ -166,7 +168,8 @@ If Windows Firewall prompts for Node.js, allow access on your private network. M
 ├── data/
 │   └── fridge.example.json
 ├── docs/
-│   └── architecture.md
+│   ├── architecture.md
+│   └── index.html
 ├── firmware/
 │   ├── esp32_cam_node/
 │   │   ├── device_config.example.h

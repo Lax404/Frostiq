@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Frostiq is a local-first smart fridge assistant with ESP32 sensor support, food expiry tracking, recipe ideas, and a shopping list.">
+  <title>Frostiq — Smart Fridge Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #173b35;
+      --muted: #67817a;
+      --green: #2f7464;
+      --mint: #e2f1e9;
+      --coral: #e9866f;
+      --cream: #faf8f2;
+      --line: #e4e9e3;
+      font-family: Inter, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+    .brand { font: 700 1.4rem "Space Grotesk", sans-serif; text-decoration: none; }
+    .brand span { color: var(--coral); }
+    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: .9rem; }
+    .nav-links a { text-decoration: none; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 12px; background: var(--green); color: white; font-weight: 700; text-decoration: none; }
+    .button.secondary { background: white; color: var(--green); border: 1px solid var(--line); }
+    .hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 52px; align-items: center; padding: 58px 0 76px; }
+    .eyebrow { color: var(--green); font: 500 .75rem "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
+    h1 { margin: 16px 0; font-size: clamp(2.6rem, 5vw, 4.5rem); line-height: 1.02; letter-spacing: -.05em; }
+    h1 em { color: var(--coral); font-style: normal; }
+    .hero-copy { max-width: 470px; color: var(--muted); line-height: 1.75; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .hero-image { overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: 0 22px 65px #173b3518; }
+    .hero-image img { display: block; width: 100%; }
+    .sample-note { margin: 14px 0 0; color: var(--muted); font-size: .78rem; }
+    .section { padding: 52px 0; }
+    .section-head { max-width: 660px; margin-bottom: 28px; }
+    .section-head h2 { margin: 8px 0; font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -.04em; }
+    .section-head p { color: var(--muted); line-height: 1.7; }
+    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .feature { min-height: 158px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    .feature .icon { color: var(--coral); font-size: 1.35rem; }
+    .feature h3 { margin: 16px 0 8px; font-size: 1.05rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { padding: 14px 16px; color: var(--muted); font-size: .88rem; }
+    .hardware { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .hardware article { padding: 24px; border-radius: 18px; background: var(--mint); }
+    .hardware article:last-child { background: #f9e6dc; }
+    .hardware h3 { margin: 0 0 10px; }
+    .hardware p { margin: 0; color: var(--muted); line-height: 1.65; }
+    .cta { margin: 54px 0 70px; padding: 36px; border-radius: 22px; background: #eae5f5; }
+    .cta h2 { margin: 8px 0; font-size: 2rem; }
+    .cta p { max-width: 640px; color: var(--muted); line-height: 1.7; }
+    footer { display: flex; justify-content: space-between; gap: 18px; padding: 24px 0 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    footer a { color: var(--green); }
+
+    @media (max-width: 760px) {
+      .nav-links a:not(.button) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding: 36px 0 52px; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery, .hardware { grid-template-columns: 1fr; }
+      .cta { padding: 26px; }
+      footer { flex-direction: column; }
+    }
+
+    @media (max-width: 420px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .feature-grid { grid-template-columns: 1fr; }
+      .actions .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top"><span>✦</span> Frostiq</a>
+    <nav class="nav-links" aria-label="Demo navigation">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a class="button" href="https://github.com/Lax404/frostiq-smart-fridge-assistant">View on GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <div>
+        <p class="eyebrow">Local-first · ESP32-ready</p>
+        <h1>Freshness that <em>thinks ahead.</em></h1>
+        <p class="hero-copy">Frostiq brings your fridge inventory, expiry dates, recipe ideas, and ESP32 sensor status into one calm, practical dashboard.</p>
+        <div class="actions">
+          <a class="button" href="#screenshots">Explore the demo</a>
+          <a class="button secondary" href="https://github.com/Lax404/frostiq-smart-fridge-assistant#install-and-run-the-web-app">Run it locally</a>
+        </div>
+        <p class="sample-note">Showcase uses fictional sample inventory. No live household or device data is shown.</p>
+      </div>
+      <a class="hero-image" href="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/dashboard.png" aria-label="Open full-size dashboard screenshot">
+        <img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/dashboard.png" alt="Frostiq overview with sample inventory, freshness score, and ESP32 waiting status">
+      </a>
+    </section>
+
+    <section class="wrap section" id="features">
+      <div class="section-head">
+        <p class="eyebrow">A useful view of your kitchen</p>
+        <h2>Less waste, fewer forgotten groceries.</h2>
+        <p>Keep an eye on what needs using, get meal inspiration from ingredients on hand, and check device readings when ESP32 hardware is connected.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><span class="icon">◷</span><h3>Expiry tracking</h3><p>Sort inventory by freshness and see which ingredients need attention first.</p></article>
+        <article class="feature"><span class="icon">⌁</span><h3>Meal ideas</h3><p>Browse recipes ranked by the ingredients already in your fridge.</p></article>
+        <article class="feature"><span class="icon">◫</span><h3>Smart shopping list</h3><p>Keep a simple categorized list for the next grocery run.</p></article>
+        <article class="feature"><span class="icon">◉</span><h3>ESP32 monitor</h3><p>View real temperature, humidity, door, and camera status from connected devices.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="screenshots">
+      <div class="section-head">
+        <p class="eyebrow">Inside Frostiq</p>
+        <h2>Explore the app screens.</h2>
+        <p>These screenshots use the tracked demo data. The sensor monitor deliberately shows “Waiting for ESP32” until real hardware reports.</p>
+      </div>
+      <div class="gallery">
+        <figure><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/inventory.png" alt="Sample fridge inventory with expiry status"><figcaption>Inventory — quantities, storage locations, and expiry status.</figcaption></figure>
+        <figure><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/meal-ideas.png" alt="Meal suggestions ranked by sample ingredients"><figcaption>Meal ideas — recipes matched to what is already in the fridge.</figcaption></figure>
+        <figure><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/shopping-list.png" alt="Shopping list grouped by category"><figcaption>Shopping list — groceries grouped by category.</figcaption></figure>
+        <figure><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/impact.png" alt="Estimated food saved, carbon avoided, and value protected"><figcaption>Impact — estimated food saved, carbon avoided, and value protected.</figcaption></figure>
+        <figure><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/esp32-monitor.png" alt="ESP32 monitor waiting for sensor and camera data"><figcaption>ESP32 monitor — transparent waiting state before hardware connects.</figcaption></figure>
+        <figure><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/dashboard.png" alt="Full Frostiq overview dashboard"><figcaption>Overview — a quick summary of fridge health and what to use first.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Your data stays close to home.</h2>
+      </div>
+      <div class="hardware">
+        <article><h3>Local Node.js server</h3><p>The browser dashboard reads and updates a local JSON inventory. No cloud account is needed to run the application.</p></article>
+        <article><h3>ESP32 sensor nodes</h3><p>Configured boards report sensor telemetry and optional shelf photos over your trusted home network. The demo page itself has no live device connection.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap cta">
+      <p class="eyebrow">Try Frostiq on your own setup</p>
+      <h2>Ready to connect your fridge?</h2>
+      <p>Follow the setup guide for Node.js, ESP32 firmware, wiring, and private device configuration.</p>
+      <a class="button" href="https://github.com/Lax404/frostiq-smart-fridge-assistant#install-and-run-the-web-app">Read the setup guide</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Frostiq · MIT License</span>
+    <span><a href="https://github.com/Lax404/frostiq-smart-fridge-assistant">Source on GitHub</a> · Demo uses sample data only</span>
+  </footer>
+</body>
+</html>
