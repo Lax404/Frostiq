@@ -19,6 +19,17 @@ These captures use the project's sample inventory. The ESP32 monitor shows its r
 
 ![ESP32 monitor waiting for device data](assets/screenshots/esp32-monitor.png)
 
+<details>
+<summary>More app views</summary>
+
+![Meal ideas ranked from the sample inventory](assets/screenshots/meal-ideas.png)
+
+![Categorized shopping list](assets/screenshots/shopping-list.png)
+
+![Estimated food, carbon, and value impact](assets/screenshots/impact.png)
+
+</details>
+
 ## Features
 
 - Track grocery name, quantity, category, storage location, expiry date, and estimated value.
@@ -148,7 +159,10 @@ If Windows Firewall prompts for Node.js, allow access on your private network. M
 │       ├── README.md
 │       ├── dashboard.png
 │       ├── esp32-monitor.png
-│       └── inventory.png
+│       ├── impact.png
+│       ├── inventory.png
+│       ├── meal-ideas.png
+│       └── shopping-list.png
 ├── data/
 │   └── fridge.example.json
 ├── docs/
