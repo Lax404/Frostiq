@@ -24,6 +24,7 @@
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
     body { margin: 0; }
     a { color: inherit; }
     .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
@@ -32,8 +33,9 @@
     .brand span { color: var(--coral); }
     .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: .9rem; }
     .nav-links a { text-decoration: none; }
-    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 12px; background: var(--green); color: white; font-weight: 700; text-decoration: none; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 12px; background: var(--green); color: white; font-weight: 700; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
     .button.secondary { background: white; color: var(--green); border: 1px solid var(--line); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
     .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 52px); align-items: center; padding: 58px 0 76px; }
     .eyebrow { color: var(--green); font: 500 .75rem "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
     h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
@@ -41,7 +43,7 @@
     h1 em { color: var(--coral); font-style: normal; }
     .hero-copy { max-width: 470px; color: var(--muted); line-height: 1.75; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .hero-image { overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: 0 22px 65px #173b3518; }
+    .hero-image { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: 0 22px 65px #173b3518; cursor: zoom-in; transition: transform .22s ease, box-shadow .22s ease; }
     .hero-image img { display: block; width: 100%; }
     .sample-note { margin: 14px 0 0; color: var(--muted); font-size: .78rem; }
     .section { padding: 52px 0; }
@@ -49,24 +51,53 @@
     .section-head h2 { margin: 8px 0; font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -.04em; }
     .section-head p { color: var(--muted); line-height: 1.7; }
     .feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .feature { min-height: 158px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    .feature { min-height: 158px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: white; transition: transform .22s ease, box-shadow .22s ease; }
     .feature .icon { color: var(--coral); font-size: 1.35rem; }
     .feature h3 { margin: 16px 0 8px; font-size: 1.05rem; }
     .feature p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
     .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: white; }
-    figure img { display: block; width: 100%; height: auto; }
+    figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: white; transition: transform .22s ease, box-shadow .22s ease; }
+    .gallery-link { display: block; overflow: hidden; cursor: zoom-in; }
+    figure img { display: block; width: 100%; height: auto; transition: transform .35s ease; }
     figcaption { padding: 14px 16px; color: var(--muted); font-size: .88rem; }
     .hardware { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .hardware article { padding: 24px; border-radius: 18px; background: var(--mint); }
+    .hardware article { padding: 24px; border-radius: 18px; background: var(--mint); transition: transform .22s ease, box-shadow .22s ease; }
     .hardware article:last-child { background: #f9e6dc; }
     .hardware h3 { margin: 0 0 10px; }
     .hardware p { margin: 0; color: var(--muted); line-height: 1.65; }
-    .cta { margin: 54px 0 70px; padding: 36px; border-radius: 22px; background: #eae5f5; }
+    .cta { margin: 54px auto 70px; padding: 36px; border-radius: 22px; background: #eae5f5; }
     .cta h2 { margin: 8px 0; font-size: 2rem; }
     .cta p { max-width: 640px; color: var(--muted); line-height: 1.7; }
     footer { display: flex; justify-content: space-between; gap: 18px; padding: 24px 0 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
     footer a { color: var(--green); }
+
+    html.motion-ready [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+    html.motion-ready [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+    .feature:nth-child(2), .gallery figure:nth-child(2) { transition-delay: 80ms; }
+    .feature:nth-child(3), .gallery figure:nth-child(3) { transition-delay: 160ms; }
+    .feature:nth-child(4), .gallery figure:nth-child(4) { transition-delay: 240ms; }
+
+    .screenshot-dialog { position: fixed; width: min(94vw, 1100px); max-width: none; max-height: 92vh; margin: auto; padding: 16px; overflow: auto; border: 1px solid #ffffff24; border-radius: 20px; background: var(--ink); color: white; box-shadow: 0 24px 80px #06191580; }
+    .screenshot-dialog::backdrop { background: #0b211fdd; backdrop-filter: blur(5px); }
+    .screenshot-dialog img { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; margin: 0 auto; border-radius: 12px; }
+    .screenshot-dialog p { margin: 14px 52px 2px 2px; color: #e0eee9; }
+    .dialog-close { position: absolute; top: 10px; right: 10px; display: grid; width: 38px; height: 38px; place-items: center; border: 0; border-radius: 50%; background: #ffffffeb; color: var(--ink); font-size: 1.5rem; cursor: pointer; }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #173b3528; }
+      .hero-image:hover { transform: translateY(-4px); box-shadow: 0 26px 70px #173b3528; }
+      .feature:hover, .hardware article:hover, figure:hover { transform: translateY(-4px); box-shadow: 0 16px 32px #173b3518; }
+      figure:hover img { transform: scale(1.025); }
+      html.motion-ready .feature.is-visible:hover,
+      html.motion-ready .hardware article.is-visible:hover,
+      html.motion-ready figure.is-visible:hover { transform: translateY(-4px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      html.motion-ready [data-reveal] { opacity: 1; transform: none; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
 
     @media (max-width: 900px) {
       .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -102,7 +133,7 @@
   </header>
 
   <main id="top">
-    <section class="wrap hero">
+    <section class="wrap hero" data-reveal>
       <div>
         <p class="eyebrow">Local-first · ESP32-ready</p>
         <h1>Freshness that <em>thinks ahead.</em></h1>
@@ -113,53 +144,53 @@
         </div>
         <p class="sample-note">Showcase uses fictional sample inventory. No live household or device data is shown.</p>
       </div>
-      <a class="hero-image" href="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/dashboard.png" aria-label="Open full-size dashboard screenshot">
+      <a class="hero-image" data-lightbox href="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/dashboard.png" aria-label="Open full-size dashboard screenshot">
         <img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/dashboard.png" alt="Frostiq overview with sample inventory, freshness score, and ESP32 waiting status">
       </a>
     </section>
 
     <section class="wrap section" id="features">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">A useful view of your kitchen</p>
         <h2>Less waste, fewer forgotten groceries.</h2>
         <p>Keep an eye on what needs using, get meal inspiration from ingredients on hand, and check device readings when ESP32 hardware is connected.</p>
       </div>
       <div class="feature-grid">
-        <article class="feature"><span class="icon">◷</span><h3>Expiry tracking</h3><p>Sort inventory by freshness and see which ingredients need attention first.</p></article>
-        <article class="feature"><span class="icon">⌁</span><h3>Meal ideas</h3><p>Browse recipes ranked by the ingredients already in your fridge.</p></article>
-        <article class="feature"><span class="icon">◫</span><h3>Smart shopping list</h3><p>Keep a simple categorized list for the next grocery run.</p></article>
-        <article class="feature"><span class="icon">◉</span><h3>ESP32 monitor</h3><p>View real temperature, humidity, door, and camera status from connected devices.</p></article>
+        <article class="feature" data-reveal><span class="icon">◷</span><h3>Expiry tracking</h3><p>Sort inventory by freshness and see which ingredients need attention first.</p></article>
+        <article class="feature" data-reveal><span class="icon">⌁</span><h3>Meal ideas</h3><p>Browse recipes ranked by the ingredients already in your fridge.</p></article>
+        <article class="feature" data-reveal><span class="icon">◫</span><h3>Smart shopping list</h3><p>Keep a simple categorized list for the next grocery run.</p></article>
+        <article class="feature" data-reveal><span class="icon">◉</span><h3>ESP32 monitor</h3><p>View real temperature, humidity, door, and camera status from connected devices.</p></article>
       </div>
     </section>
 
     <section class="wrap section" id="screenshots">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">Inside Frostiq</p>
         <h2>Explore the app screens.</h2>
-        <p>These screenshots use the tracked demo data. The sensor monitor deliberately shows “Waiting for ESP32” until real hardware reports.</p>
+        <p>These screenshots use the tracked demo data. Select any screenshot to view it full-size; the sensor monitor shows “Waiting for ESP32” until real hardware reports.</p>
       </div>
       <div class="gallery">
-        <figure><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/inventory.png" alt="Sample fridge inventory with expiry status"><figcaption>Inventory — quantities, storage locations, and expiry status.</figcaption></figure>
-        <figure><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/meal-ideas.png" alt="Meal suggestions ranked by sample ingredients"><figcaption>Meal ideas — recipes matched to what is already in the fridge.</figcaption></figure>
-        <figure><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/shopping-list.png" alt="Shopping list grouped by category"><figcaption>Shopping list — groceries grouped by category.</figcaption></figure>
-        <figure><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/impact.png" alt="Estimated food saved, carbon avoided, and value protected"><figcaption>Impact — estimated food saved, carbon avoided, and value protected.</figcaption></figure>
-        <figure><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/esp32-monitor.png" alt="ESP32 monitor waiting for sensor and camera data"><figcaption>ESP32 monitor — transparent waiting state before hardware connects.</figcaption></figure>
-        <figure><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/dashboard.png" alt="Full Frostiq overview dashboard"><figcaption>Overview — a quick summary of fridge health and what to use first.</figcaption></figure>
+        <figure data-reveal><a class="gallery-link" data-lightbox href="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/inventory.png" aria-label="Open full-size inventory screenshot"><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/inventory.png" alt="Sample fridge inventory with expiry status"></a><figcaption>Inventory — quantities, storage locations, and expiry status.</figcaption></figure>
+        <figure data-reveal><a class="gallery-link" data-lightbox href="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/meal-ideas.png" aria-label="Open full-size meal ideas screenshot"><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/meal-ideas.png" alt="Meal suggestions ranked by sample ingredients"></a><figcaption>Meal ideas — recipes matched to what is already in the fridge.</figcaption></figure>
+        <figure data-reveal><a class="gallery-link" data-lightbox href="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/shopping-list.png" aria-label="Open full-size shopping list screenshot"><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/shopping-list.png" alt="Shopping list grouped by category"></a><figcaption>Shopping list — groceries grouped by category.</figcaption></figure>
+        <figure data-reveal><a class="gallery-link" data-lightbox href="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/impact.png" aria-label="Open full-size impact screenshot"><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/impact.png" alt="Estimated food saved, carbon avoided, and value protected"></a><figcaption>Impact — estimated food saved, carbon avoided, and value protected.</figcaption></figure>
+        <figure data-reveal><a class="gallery-link" data-lightbox href="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/esp32-monitor.png" aria-label="Open full-size ESP32 monitor screenshot"><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/esp32-monitor.png" alt="ESP32 monitor waiting for sensor and camera data"></a><figcaption>ESP32 monitor — transparent waiting state before hardware connects.</figcaption></figure>
+        <figure data-reveal><a class="gallery-link" data-lightbox href="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/dashboard.png" aria-label="Open full-size overview screenshot"><img src="https://raw.githubusercontent.com/Lax404/frostiq-smart-fridge-assistant/main/assets/screenshots/dashboard.png" alt="Full Frostiq overview dashboard"></a><figcaption>Overview — a quick summary of fridge health and what to use first.</figcaption></figure>
       </div>
     </section>
 
     <section class="wrap section">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="eyebrow">How it works</p>
         <h2>Your data stays close to home.</h2>
       </div>
       <div class="hardware">
-        <article><h3>Local Node.js server</h3><p>The browser dashboard reads and updates a local JSON inventory. No cloud account is needed to run the application.</p></article>
-        <article><h3>ESP32 sensor nodes</h3><p>Configured boards report sensor telemetry and optional shelf photos over your trusted home network. The demo page itself has no live device connection.</p></article>
+        <article data-reveal><h3>Local Node.js server</h3><p>The browser dashboard reads and updates a local JSON inventory. No cloud account is needed to run the application.</p></article>
+        <article data-reveal><h3>ESP32 sensor nodes</h3><p>Configured boards report sensor telemetry and optional shelf photos over your trusted home network. The demo page itself has no live device connection.</p></article>
       </div>
     </section>
 
-    <section class="wrap cta">
+    <section class="wrap cta" data-reveal>
       <p class="eyebrow">Try Frostiq on your own setup</p>
       <h2>Ready to connect your fridge?</h2>
       <p>Follow the setup guide for Node.js, ESP32 firmware, wiring, and private device configuration.</p>
@@ -171,5 +202,63 @@
     <span>© 2026 Frostiq · MIT License</span>
     <span><a href="https://github.com/Lax404/frostiq-smart-fridge-assistant">Source on GitHub</a> · Demo uses sample data only</span>
   </footer>
+
+  <dialog class="screenshot-dialog" aria-label="Screenshot preview">
+    <button class="dialog-close" type="button" aria-label="Close screenshot preview" autofocus>×</button>
+    <img alt="">
+    <p class="screenshot-caption"></p>
+  </dialog>
+
+  <script>
+    const screenshotDialog = document.querySelector('.screenshot-dialog');
+    const screenshotPreview = screenshotDialog.querySelector('img');
+    const screenshotCaption = screenshotDialog.querySelector('.screenshot-caption');
+
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      const link = event.target.closest('a[data-lightbox]');
+      if (!link) return;
+
+      const previewImage = link.querySelector('img');
+      const figure = link.closest('figure');
+      event.preventDefault();
+      screenshotPreview.src = link.href;
+      screenshotPreview.alt = previewImage.alt;
+      screenshotCaption.textContent = figure
+        ? figure.querySelector('figcaption').textContent.trim()
+        : previewImage.alt;
+      screenshotDialog.showModal();
+    });
+
+    screenshotDialog.querySelector('.dialog-close').addEventListener('click', () => {
+      screenshotDialog.close();
+    });
+
+    screenshotDialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      screenshotDialog.close();
+    });
+
+    screenshotDialog.addEventListener('click', (event) => {
+      if (event.target === screenshotDialog) screenshotDialog.close();
+    });
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('motion-ready');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -24px 0px' });
+
+      document.querySelectorAll('[data-reveal]').forEach((element) => {
+        revealObserver.observe(element);
+      });
+    }
+  </script>
 </body>
 </html>
