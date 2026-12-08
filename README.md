@@ -11,12 +11,13 @@ Frostiq combines a browser-based food inventory with ESP32 sensor and camera nod
 
 ## Screenshots
 
-Screenshots are not included yet. Add genuine captures to `assets/screenshots/` when available. The screenshot guide contains the suggested filenames.
+These captures use the project's sample inventory. The ESP32 monitor shows its real waiting state because no hardware was connected during capture.
 
-<!-- Uncomment after adding real screenshots:
-![Frostiq dashboard](assets/screenshots/dashboard.png)
-![ESP32 monitor](assets/screenshots/esp32-monitor.png)
--->
+![Frostiq dashboard overview](assets/screenshots/dashboard.png)
+
+![Food inventory](assets/screenshots/inventory.png)
+
+![ESP32 monitor waiting for device data](assets/screenshots/esp32-monitor.png)
 
 ## Features
 
@@ -144,7 +145,10 @@ If Windows Firewall prompts for Node.js, allow access on your private network. M
 │       └── ci.yml
 ├── assets/
 │   └── screenshots/
-│       └── README.md
+│       ├── README.md
+│       ├── dashboard.png
+│       ├── esp32-monitor.png
+│       └── inventory.png
 ├── data/
 │   └── fridge.example.json
 ├── docs/

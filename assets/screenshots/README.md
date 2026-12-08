@@ -1,9 +1,9 @@
 # Screenshots
 
-Add genuine app screenshots here when ready:
+These are genuine browser captures of Frostiq using the tracked sample inventory.
 
-- `dashboard.png` — overview dashboard.
-- `esp32-monitor.png` — monitor with connected-device readings.
-- `demo.gif` — optional short interaction recording.
+- `dashboard.png` — overview with sample food and impact cards.
+- `inventory.png` — sample items with expiry status.
+- `esp32-monitor.png` — waiting state before ESP32 sensor or camera data arrives.
 
-Do not include real Wi-Fi credentials, device keys, personal inventory, or private household information in screenshots.
+No real household inventory, device credentials, or camera images are shown.
